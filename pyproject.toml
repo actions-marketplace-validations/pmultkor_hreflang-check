@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hreflang-check"
+version = "0.1.0"
+description = "Zero-dependency CLI and GitHub Action to validate hreflang reciprocity, canonical alignment, and BCP 47 tags across same-domain and cross-domain sites."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "SEOdoc", email = "noreply@getseodoc.com" },
+]
+keywords = ["seo", "hreflang", "bcp47", "i18n", "sitemap", "canonical", "cli", "github-action"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: Site Management :: Link Checking",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+hreflang-check = "hreflang_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/pmultkor/hreflang-check"
+Repository = "https://github.com/pmultkor/hreflang-check"
+Issues = "https://github.com/pmultkor/hreflang-check/issues"
+"Online Checker" = "https://getseodoc.com/en/hreflang-checker"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hreflang_check = ["py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

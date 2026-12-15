@@ -1,0 +1,102 @@
+name: "hreflang-check"
+description: "Validate hreflang reciprocity, canonical alignment, and BCP 47 tags across same-domain and cross-domain sites."
+author: "SEOdoc"
+
+branding:
+  icon: "globe"
+  color: "blue"
+
+inputs:
+  sites:
+    description: "Static site mappings (ORIGIN=DIR), one per line. Repeat across lines for cross-domain checks."
+    required: false
+    default: ""
+  sitemap:
+    description: "XML sitemap or sitemap index URL(s), one per line."
+    required: false
+    default: ""
+  urls:
+    description: "Live page URL(s) to check, one per line."
+    required: false
+    default: ""
+  format:
+    description: "Report output format: text or json."
+    required: false
+    default: "text"
+  fail-on:
+    description: "Severity threshold that causes a non-zero exit: error, warning, or never."
+    required: false
+    default: "error"
+  max-pages:
+    description: "Maximum number of live pages to fetch."
+    required: false
+    default: "100"
+  python-version:
+    description: "Python version to use (>= 3.10)."
+    required: false
+    default: "3.12"
+
+outputs:
+  errors:
+    description: "Number of error-level hreflang findings."
+    value: ${{ steps.check.outputs.errors }}
+  warnings:
+    description: "Number of warning-level hreflang findings."
+    value: ${{ steps.check.outputs.warnings }}
+  pages-checked:
+    description: "Total number of pages checked."
+    value: ${{ steps.check.outputs.pages-checked }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Run hreflang-check
+      id: check
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}/src
+        INPUT_SITES: ${{ inputs.sites }}
+        INPUT_SITEMAP: ${{ inputs.sitemap }}
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MAX_PAGES: ${{ inputs.max-pages }}
+      run: |
+        set -euo pipefail
+        args=()
+
+        append_lines() {
+          local flag="$1"
+          local raw="$2"
+          local line
+          while IFS= read -r line; do
+            line="${line//$'\r'/}"
+            line="${line#"${line%%[![:space:]]*}"}"
+            line="${line%"${line##*[![:space:]]}"}"
+            if [[ -z "$line" || "$line" == \#* ]]; then
+              continue
+            fi
+            args+=("$flag" "$line")
+          done <<< "$raw"
+        }
+
+        append_lines "--site" "$INPUT_SITES"
+        append_lines "--sitemap" "$INPUT_SITEMAP"
+        append_lines "--url" "$INPUT_URLS"
+
+        args+=("--format" "$INPUT_FORMAT")
+        args+=("--fail-on" "$INPUT_FAIL_ON")
+
+        if [[ -n "$INPUT_MAX_PAGES" ]]; then
+          args+=("--max-pages" "$INPUT_MAX_PAGES")
+        fi
+        if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+          args+=("--github-output" "$GITHUB_OUTPUT")
+        fi
+
+        python -m hreflang_check "${args[@]}"
