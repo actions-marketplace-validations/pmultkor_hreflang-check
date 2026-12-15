@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from hreflang_check.bcp47 import TagValidationResult, normalize_hreflang, validate_hreflang
 from hreflang_check.checker import check_pages, extract_origin, is_absolute_http_url, normalize_url

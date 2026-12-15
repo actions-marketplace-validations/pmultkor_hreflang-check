@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hreflang-check"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency CLI and GitHub Action to validate hreflang reciprocity, canonical alignment, and BCP 47 tags across same-domain and cross-domain sites."
 readme = "README.md"
 license = { text = "MIT" }

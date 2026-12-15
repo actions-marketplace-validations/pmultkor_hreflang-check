@@ -18,7 +18,7 @@ from hreflang_check.checker import extract_origin, is_absolute_http_url, normali
 from hreflang_check.models import HreflangLink, PageData
 from hreflang_check.parser import SitemapParseError, parse_html, parse_sitemap
 
-DEFAULT_USER_AGENT = "hreflang-check/0.1.0 (+https://github.com/pmultkor/hreflang-check)"
+DEFAULT_USER_AGENT = "hreflang-check/0.1.1 (+https://github.com/pmultkor/hreflang-check)"
 _MAX_HTML_BYTES = 5 * 1024 * 1024
 _MAX_SITEMAP_BYTES = 20 * 1024 * 1024
 _MAX_SITEMAP_COUNT = 50

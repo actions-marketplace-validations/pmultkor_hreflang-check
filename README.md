@@ -131,7 +131,7 @@ jobs:
 
       - name: Check cross-domain static build
         id: hreflang
-        uses: pmultkor/hreflang-check@v0.1.0
+        uses: pmultkor/hreflang-check@v0.1.1
         with:
           sites: |
             https://en.example.test=./dist/en
@@ -149,7 +149,7 @@ jobs:
 Live sitemap check on a schedule:
 
 ```yaml
-      - uses: pmultkor/hreflang-check@v0.1.0
+      - uses: pmultkor/hreflang-check@v0.1.1
         with:
           sitemap: https://en.example.test/sitemap.xml
           max-pages: "200"
@@ -187,10 +187,10 @@ Outputs: `errors`, `warnings`, `pages-checked`.
 
 All example domains use the reserved `.test` TLD (RFC 2606) and contain synthetic HTML:
 
-- [`examples/valid/`](examples/valid/) — two synthetic cross-domain sites (`en.example.test` and `de.example.test`) with complete reciprocal links, self-links, `x-default`, and self-canonicals (`0` errors, `0` warnings).
-- [`examples/broken-cross-domain/`](examples/broken-cross-domain/) — the same two domains with an invalid `en-UK` tag, a one-way cross-domain link, a canonical mismatch, and a missing `x-default` fallback.
+- [`examples/valid/`][valid] — two synthetic cross-domain sites (`en.example.test` and `de.example.test`) with complete reciprocal links, self-links, `x-default`, and self-canonicals (`0` errors, `0` warnings).
+- [`examples/broken-cross-domain/`][broken-cross-domain] — the same two domains with an invalid `en-UK` tag, a one-way cross-domain link, a canonical mismatch, and a missing `x-default` fallback.
 
-To check a single URL in the browser without installing anything, use the [SEOdoc hreflang checker](https://getseodoc.com/en/hreflang-checker).
+To check a single URL in the browser without installing anything, use the [SEOdoc hreflang checker][hreflang-checker].
 
 ## What this does not check
 
@@ -211,4 +211,10 @@ mypy --strict src
 
 ## License
 
-[MIT](LICENSE). Published by [SEOdoc](https://getseodoc.com/).
+[MIT][license]. Published by [SEOdoc][getseodoc].
+
+[valid]: https://github.com/pmultkor/hreflang-check/tree/main/examples/valid/
+[broken-cross-domain]: https://github.com/pmultkor/hreflang-check/tree/main/examples/broken-cross-domain/
+[hreflang-checker]: https://getseodoc.com/en/hreflang-checker
+[license]: https://github.com/pmultkor/hreflang-check/blob/main/LICENSE
+[getseodoc]: https://getseodoc.com/
