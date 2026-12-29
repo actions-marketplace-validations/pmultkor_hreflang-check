@@ -24,6 +24,8 @@ Or run directly from a checkout without installing anything:
 PYTHONPATH=src python -m hreflang_check --help
 ```
 
+**No install?** Check one page in the browser: the free [hreflang checker](https://getseodoc.com/en/hreflang-checker) opens up to 40 language versions of a page and shows which ones do not link back. Use this CLI for whole sites and CI.
+
 ## CLI usage
 
 ### Static build directories (same-domain or cross-domain)
